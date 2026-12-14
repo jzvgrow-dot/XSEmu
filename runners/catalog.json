@@ -8099,6 +8099,41 @@
       "mods": {"gameFiles": "linkedFolder"},
       "stop": "sysCommandClose",
       "embed": "docked"
+    },
+    {
+      "id": "victory-hyperbuild",
+      "source": {"kind": "github", "label": "GitHub", "url": "https://github.com/jzvgrow-dot/Xanax"},
+      "name": "Xanax",
+      "repo": "jzvgrow-dot/Xanax",
+      "comments": [
+        "No published release exists, so this entry installs from source at the newest commit on main.",
+        "The pin is the newest commit on main, 6a6c6d6d85772c5c2866ccf4f20a4189adb4c412 (2026-12-14)."
+      ],
+      "summary": "Independent GTA 6 PC port rebased onto the vodka v0.7.0 architecture, developed and measured on an RTX 4080 Super: Series-S profile with DLSS frame generation 2x by default, working base first and faster from there.",
+      "badge": "NVIDIA RTX · Series-S · DLSS FG 2x",
+      "recommendFor": "nvidia",
+      "recommendWhy": "Xanax is developed and measured on NVIDIA RTX (4080 Super) and ships the Series-S + DLSS FG 2x profile as its default",
+      "licence": "GPL-3.0",
+      "terms": [
+        {"name": "Xanax", "licence": "GPL-3.0", "url": "https://www.gnu.org/licenses/gpl-3.0.html", "from": "runner"}
+      ],
+      "note": "Measured on an RTX 4080 Super (Ryzen 9 9950X, 32 GB RAM); 25 runs documented in the repo's RESULTS.md. 2026-12-13: play checks 1-4 in-world with on-foot and vehicle-entry gameplay working and DLSS frame generation generating; run 4 final window settled ~19-21 rendered fps, ~38-42 presented at FG 2x. A separate 50m40s player session ran with zero crashes and 118,200 presented frames. 2026-12-14: Series X profile at all-ultra settings, 3840x2160, settled 16.2-17.1 rendered fps (~33-34 presented, FG 2x), measured host-CPU-bound. Stable presented 60 fps is NOT yet held and is not claimed. No game files, shader caches, or pipeline libraries are in the repo.",
+      "linux": {"support": "none", "note": "Not on Linux: the project builds for Windows only."},
+      "install": "source",
+      "commit": "6a6c6d6d85772c5c2866ccf4f20a4189adb4c412",
+      "branch": "main",
+      "toolchains": ["git", "msvc", "rust"],
+      "buildSteps": [["cargo", "build", "--locked", "--release", "-p", "larp", "--target", "x86_64-pc-windows-msvc"]],
+      "artifacts": [{"from": "x86_64-pc-windows-msvc/release/vodka.exe", "to": "vodka.exe"}],
+      "buildNote": "Built from source with Cargo; the first build downloads Rust crates and takes a while.",
+      "executable": "vodka.exe",
+      "launchArgs": ["run", "{gameExe}", "--execute", "--console", "{console}"],
+      "environment": ["LARP_CACHE_DIR={runnerDir}/cache", "LARP_DATA_DIR={runnerDir}/data"],
+      "cacheDir": "{runnerDir}/cache",
+      "mods": {"gameFiles": "linkedFolder", "plugins": {"into": "{installDir}/mods", "extensions": ["dll", "asi"]}},
+      "stop": "sysCommandClose",
+      "stopGraceMs": 10000,
+      "embed": "docked"
     }
   ]
 }
