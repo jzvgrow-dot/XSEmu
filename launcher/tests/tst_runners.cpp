@@ -319,7 +319,7 @@ void TestRunners::initTestCase()
                                                                    {QStringLiteral("sha256"), QString(64, QLatin1Char('a'))},
                                                                    {QStringLiteral("url"), QUrl::fromLocalFile(m_zip).toString()},
                                                                    {QStringLiteral("executable"), QStringLiteral("native/engine")}});
-    for (const char* id : {"larp", "larp-amd", "larp-gimzzy", "larp-community", "larp-community-amd", "sandbar", "darner", "victory-lite", "fixture-archive", "fixture-archive-wrong-hash", "fixture-replaced"})
+    for (const char* id : {"larp", "larp-amd", "larp-gimzzy", "larp-community", "larp-community-amd", "sandbar", "darner", "victory-lite", "victory-hyperbuild", "fixture-archive", "fixture-archive-wrong-hash", "fixture-replaced"})
         feed.insert(QLatin1String(id), QJsonObject{{QStringLiteral("keep"), true}});
     feed.insert(QStringLiteral("fixture-source"), QJsonObject{{QStringLiteral("commit"), m_commit.isEmpty() ? QString(40, QLatin1Char('0')) : m_commit},
                                                                {QStringLiteral("repo"), QUrl::fromLocalFile(repo).toString()},
